@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Squad - Find Study Groups</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Study Squad</h1>
+            <p>Find your perfect study group in seconds</p>
+        </header>
+
+        <!-- Registration Screen -->
+        <div id="registration-screen" class="screen active">
+            <div class="card">
+                <h2>Join Study Squad</h2>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" required placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required placeholder="your.email@university.edu">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Your Courses:</label>
+                        <div id="courses-list" class="courses-container">
+                            <!-- Courses will be loaded here -->
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Find Study Groups</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard-screen" class="screen">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="user-name"></span>!</h2>
+                <button id="create-group-btn" class="btn-secondary">Create New Group</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="find-groups">Find Groups</button>
+                <button class="tab-btn" data-tab="my-groups">My Groups</button>
+                <button class="tab-btn" data-tab="messages">Messages</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Find Groups Tab -->
+                <div id="find-groups" class="tab-pane active">
+                    <div class="course-filter">
+                        <select id="course-filter">
+                            <option value="">All Courses</option>
+                        </select>
+                    </div>
+                    <div id="groups-list" class="groups-container">
+                        <!-- Groups will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- My Groups Tab -->
+                <div id="my-groups" class="tab-pane">
+                    <div id="my-groups-list" class="groups-container">
+                        <!-- User's groups will appear here -->
+                    </div>
+                </div>
+
+                <!-- Messages Tab -->
+                <div id="messages" class="tab-pane">
+                    <div id="messages-container">
+                        <p>Select a group to view messages</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Group Modal -->
+        <div id="create-group-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Create Study Group</h3>
+                <form id="create-group-form">
+                    <div class="form-group">
+                        <label for="group-name">Group Name:</label>
+                        <input type="text" id="group-name" required placeholder="e.g., CS101 Study Warriors">
+                    </div>
+                    <div class="form-group">
+                        <label for="group-course">Course:</label>
+                        <select id="group-course" required>
+                            <option value="">Select a course</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="group-description">Description:</label>
+                        <textarea id="group-description" placeholder="What will you focus on?..." rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="group-size">Max Group Size:</label>
+                        <input type="number" id="group-size" min="2" max="10" value="6">
+                    </div>
+                    <button type="submit" class="btn-primary">Create Group</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
